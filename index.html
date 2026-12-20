@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tolga & Armina — Küçük Evimiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Zarif Fontlar: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest-dark: #0e1f18;
+      --forest-mid: #163025;
+      --sage-light: #a3c9b0;
+      --sage-soft: #d4e8da;
+      --cream-text: #f5f2e9;
+      --cream-muted: #c9d6cc;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 18% 12%, #1d3f31 0%, var(--forest-dark) 55%, #08130e 100%);
+      color: var(--cream-text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Yumuşak arka plan ışık küreleri */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+    }
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #6da882;
+      top: -90px;
+      left: -90px;
+    }
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      background: #2e6b4e;
+      bottom: -110px;
+      right: -110px;
+    }
+
+    /* Buzlu cam (Glassmorphism) kart stili */
+    .glass-card {
+      background: rgba(22, 48, 37, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(163, 201, 176, 0.24);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Galeri fotoğraf kartları */
+    .photo-card {
+      background: rgba(245, 242, 233, 0.05);
+      border: 1px solid rgba(163, 201, 176, 0.24);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+    .photo-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(163, 201, 176, 0.7);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
+    }
+    .photo-card img {
+      transition: transform 0.7s ease;
+    }
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Kaydırma ile belirme (Reveal) animasyonu */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Süzülen yaprak ve yıldız parçacıkları */
+    .floating-leaf {
+      position: fixed;
+      top: -10vh;
+      color: rgba(163, 201, 176, 0.35);
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(112vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#a3c9b0] selection:text-[#0e1f18]">
+
+  <!-- Arka Plan Işık Küreleri -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Süzülen Parçacıklar Katmanı -->
+  <div id="leaves-container"></div>
+
+  <!-- Ana İçerik -->
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-20">
+
+    <!-- 1. Karşılama (Hero) Bölümü -->
+    <header class="text-center pt-6 pb-16 sm:pb-24 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#a3c9b0]/30 bg-[#163025]/65 text-[#d4e8da] text-xs tracking-[0.22em] uppercase mb-6">
+        <span>✦</span>
+        <span>Tolga & Armina</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-serif-luxury text-5xl sm:text-7xl font-semibold leading-tight text-[#f5f2e9] tracking-tight">
+        Tolga & Armina <br class="sm:hidden" />
+        <span class="hidden sm:inline">— </span>
+        <span class="italic text-[#a3c9b0]">Küçük Evimiz</span>
+      </h1>
+
+      <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#a3c9b0] to-transparent mx-auto my-7"></div>
+
+      <!-- Tolga'nın 1. Sözü -->
+      <p class="font-serif-luxury italic text-2xl sm:text-3xl text-[#d4e8da] max-w-2xl mx-auto leading-relaxed">
+        “Bu sayfa, ikimizin en sevdiği anların saklandığı küçük evimiz.”
+      </p>
+
+      <div class="mt-10 flex justify-center">
+        <a href="#hikayemiz" class="px-8 py-3.5 rounded-full bg-[#a3c9b0] text-[#0e1f18] font-medium text-sm tracking-wide hover:bg-[#d4e8da] transition duration-300 shadow-lg shadow-black/35">
+          Anılarımıza İn ↓
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. Hikaye Bölümü -->
+    <section id="hikayemiz" class="mb-20 sm:mb-28 reveal">
+      <div class="glass-card rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#163025] via-[#a3c9b0] to-[#163025]"></div>
+        <p class="text-[#a3c9b0] text-xs uppercase tracking-[0.28em] mb-4">Bizim Hikâyemiz</p>
+        <!-- Tolga'nın 3. Sözü -->
+        <blockquote class="font-serif-luxury text-2xl sm:text-4xl text-[#f5f2e9] leading-snug max-w-3xl mx-auto">
+          “Ekranların arkasından başlayan bu hikâye, yan yana geldiğimiz her anla daha da güzelleşiyor.”
+        </blockquote>
+        <p class="mt-6 text-[#c9d6cc] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          Uzaklardan başlayan bir tebessümün, zamanla en huzurlu sığınağa dönüşmesi... Mesafeler ne olursa olsun, seninle aynı gökyüzünün altında olmak hep en güzel tesadüfüm oldu.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Galeri Bölümü (10 Fotoğraf) -->
+    <section class="mb-20 sm:mb-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p class="text-[#a3c9b0] text-xs uppercase tracking-[0.25em] mb-2">Favori Kareler • 10 Anı</p>
+          <h2 class="font-serif-luxury text-4xl sm:text-5xl text-[#f5f2e9]">En Kıymetli Anlar</h2>
+        </div>
+        <!-- Tolga'nın 2. Sözü -->
+        <p class="font-serif-luxury italic text-xl sm:text-2xl text-[#d4e8da] md:max-w-sm md:text-right">
+          “Seninle geçen her saniye, galerideki en kıymetli detay.”
+        </p>
+      </div>
+
+      <!-- 10 Fotoğraflı Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Fotoğraf kartları JavaScript ile dinamik olarak doldurulacak -->
+      </div>
+    </section>
+
+    <!-- 4. Sağlı-Sollu Romantik Notlar -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20 reveal">
+      <div class="glass-card rounded-2xl p-8 border-l-4 border-l-[#a3c9b0]">
+        <p class="font-serif-luxury italic text-2xl text-[#f5f2e9] leading-relaxed">
+          “Dünyanın tüm gürültüsü susuyor, sesini duyduğum ya da gözlerine baktığım an.”
+        </p>
+      </div>
+      <div class="glass-card rounded-2xl p-8 border-r-4 border-r-[#a3c9b0] md:text-right">
+        <p class="font-serif-luxury italic text-2xl text-[#f5f2e9] leading-relaxed">
+          “Gelecekteki tüm fotoğraflarımda yine senin elini tutmak istiyorum, Armina.”
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Sürpriz Mektup Butonu -->
+    <section class="text-center mb-16 reveal">
+      <button onclick="toggleLetter()" id="letter-btn" class="px-8 py-4 rounded-full border border-[#a3c9b0]/60 bg-[#163025]/75 text-[#f5f2e9] hover:bg-[#a3c9b0] hover:text-[#0e1f18] transition duration-300 font-medium tracking-wide shadow-xl cursor-pointer">
+        Sana Küçük Bir Notum Var 💌
+      </button>
+
+      <div id="secret-letter" class="hidden mt-8 max-w-2xl mx-auto glass-card rounded-3xl p-8 sm:p-10 text-left transition-all duration-500">
+        <p class="font-serif-luxury italic text-2xl text-[#a3c9b0] mb-4">Sevgili Armina,</p>
+        <p class="text-[#f5f2e9] leading-relaxed text-sm sm:text-base mb-4">
+          Bu küçük sayfayı, birlikte biriktirdiğimiz ve bundan sonra biriktireceğimiz tüm güzel anlara bir yuva olsun diye hazırladım. Ne zaman yüzünün gülmesine ihtiyaç duyarsan, buraya gel ve benim seni ne kadar çok sevdiğimi hatırla.
+        </p>
+        <p class="font-serif-luxury italic text-xl text-[#d4e8da] text-right mt-6">
+          Daima seninle,<br />
+          <span class="text-[#f5f2e9] font-semibold">Tolga</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="text-center pt-10 border-t border-[#a3c9b0]/20 text-[#c9d6cc]/75 text-xs tracking-[0.25em] uppercase">
+      Tolga & Armina • Sonsuz Anılar
+    </footer>
+
+  </main>
+
+  <!-- Fotoğraf Büyütme (Lightbox) Modalı -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModal()">
+    <div class="max-w-lg w-full glass-card rounded-3xl p-4 sm:p-5 relative" onclick="event.stopPropagation()">
+      <button onclick="closeModal()" aria-label="Kapat" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0e1f18]/85 text-[#f5f2e9] flex items-center justify-center hover:bg-[#a3c9b0] hover:text-[#0e1f18] transition cursor-pointer z-10">✕</button>
+      <div class="rounded-2xl overflow-hidden bg-[#0e1f18] flex items-center justify-center min-h-[260px]">
+        <img id="modal-img" src="" alt="Büyütülmüş Anı" class="w-full max-h-[65vh] object-contain" onerror="this.style.display='none'; document.getElementById('modal-fallback').style.display='flex';" />
+        <div id="modal-fallback" class="hidden flex-col items-center justify-center text-[#a3c9b0]/80 p-8 text-center">
+          <span class="text-4xl mb-2">🌿</span>
+          <span id="modal-fallback-name" class="text-xs tracking-wider uppercase"></span>
+        </div>
+      </div>
+      <p id="modal-caption" class="font-serif-luxury italic text-xl text-center text-[#d4e8da] mt-4 px-2 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    // Galeri fotoğraf verileri (gerçek dosya adları ve özel alt yazılar)
+    const photos = [
+      {
+        src: '13980.jpg',
+        caption: 'En çılgın anlarımızda bile en güzel halimiz.',
+        icon: '🌙'
+      },
+      {
+        src: '13981.jpg',
+        caption: 'Seninle en şapşal anlar bile en kıymetli hatıra.',
+        icon: '😜'
+      },
+      {
+        src: '13973.jpg',
+        caption: 'Sana sarıldığımda dünyanın tüm gürültüsü susuyor.',
+        icon: '🤗'
+      },
+      {
+        src: '13974.jpg',
+        caption: 'Her güldüğümüzde zaman dursun istiyorum.',
+        icon: '🍃'
+      },
+      {
+        src: '13977.jpg',
+        caption: 'Gülüşün, günümün en aydınlık hali.',
+        icon: '✨'
+      },
+      {
+        src: '13979.jpg',
+        caption: 'Yan yana olunca her şey tamamlanıyor.',
+        icon: '🌿'
+      },
+      {
+        src: '13972.jpg',
+        caption: 'Gözlerine baktığım her an, doğru yerde olduğumu biliyorum.',
+        icon: '💚'
+      },
+      {
+        src: '13975.jpg',
+        caption: 'Enerjinle her günüme bahar getiriyorsun.',
+        icon: '🌸'
+      },
+      {
+        src: '13976.jpg',
+        caption: 'Ömrümün en huzurlu yeri, tam da senin yanın.',
+        icon: '🤍'
+      },
+      {
+        src: '13978.jpg',
+        caption: 'Geceyi aydınlatan sokak lambaları değil, senin tebessümün.',
+        icon: '🌟'
+      }
+    ];
+
+    // Galeri kartlarını oluştur
+    const galleryGrid = document.getElementById('gallery-grid');
+    photos.forEach((photo, index) => {
+      const card = document.createElement('article');
+      card.className = `photo-card rounded-2xl p-3 reveal cursor-pointer ${index === photos.length - 1 ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2' : ''}`;
+      card.onclick = () => openModal(photo.src, photo.caption);
+
+      card.innerHTML = `
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-[#163025] relative">
+          <img
+            src="${photo.src}"
+            alt="Tolga ve Armina - ${photo.caption}"
+            loading="lazy"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden absolute inset-0 flex-col items-center justify-center text-[#a3c9b0]/80 p-4 text-center bg-gradient-to-br from-[#163025] to-[#0e1f18]">
+            <span class="text-4xl mb-3">${photo.icon}</span>
+            <span class="text-xs tracking-[0.2em] uppercase text-[#d4e8da]">${photo.src}</span>
+            <span class="text-[11px] text-[#c9d6cc]/60 mt-1">Fotoğraf aynı klasöre eklendiğinde görünecektir</span>
+          </div>
+        </div>
+        <div class="pt-4 pb-2 px-2 text-center">
+          <p class="font-serif-luxury italic text-lg sm:text-xl text-[#f5f2e9] leading-snug">“${photo.caption}”</p>
+        </div>
+      `;
+      galleryGrid.appendChild(card);
+    });
+
+    // Kaydırma ile belirme (Reveal) gözlemcisi
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Arka planda süzülen zarif yaprak/yıldız parçacıkları
+    const leavesContainer = document.getElementById('leaves-container');
+    const symbols = ['✦', '🌿', '·', '✧'];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement('span');
+      span.className = 'floating-leaf';
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (10 + Math.random() * 13) + 'px';
+      span.style.animationDuration = (12 + Math.random() * 15) + 's';
+      span.style.animationDelay = (Math.random() * 10) + 's';
+      leavesContainer.appendChild(span);
+    }
+
+    // Sürpriz mektup aç/kapat
+    function toggleLetter() {
+      const letter = document.getElementById('secret-letter');
+      const btn = document.getElementById('letter-btn');
+      const isHidden = letter.classList.contains('hidden');
+      letter.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Notu Kapat 🌿' : 'Sana Küçük Bir Notum Var 💌';
+    }
+
+    // Lightbox modal aç/kapat
+    function openModal(src, caption) {
+      const modalImg = document.getElementById('modal-img');
+      const modalFallback = document.getElementById('modal-fallback');
+      const modalFallbackName = document.getElementById('modal-fallback-name');
+
+      modalImg.style.display = 'block';
+      modalFallback.style.display = 'none';
+      modalImg.src = src;
+      modalFallbackName.textContent = src;
+
+      document.getElementById('modal-caption').textContent = `“${caption}”`;
+      document.getElementById('photo-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('photo-modal').classList.add('hidden');
+    }
+
+    // ESC tuşu ile modalı kapatma
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
